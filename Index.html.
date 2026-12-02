@@ -4,85 +4,266 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DRAVÉ | Worldwide Designer House</title>
+<meta name="description" content="DRAVÉ Worldwide Designer House. A different standard of luxury. Explore men's, women's and kids' designer streetwear.">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f1eb;color:#171715;font-family:Arial,sans-serif}
-header{background:#111;color:white;padding:25px 5%;text-align:center}
-.logo{font-family:Georgia,serif;font-size:38px;letter-spacing:10px}
-.tagline{font-size:9px;letter-spacing:4px;margin-top:8px}
-nav{display:flex;justify-content:center;gap:25px;padding:20px;flex-wrap:wrap}
-nav a{color:inherit;text-decoration:none;font-size:10px;letter-spacing:2px}
-.hero{height:650px;background:linear-gradient(#0003,#0008),url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1600') center/cover;display:flex;align-items:flex-end;color:white;padding:8%}
-.hero h1{font:normal clamp(55px,9vw,105px) Georgia;margin:0}
-.hero p{letter-spacing:3px;font-size:11px}
-.btn{display:inline-block;border:1px solid currentColor;padding:15px 25px;color:inherit;text-decoration:none;font-size:10px;letter-spacing:2px;margin-top:15px}
-.intro{text-align:center;padding:90px 20px}
-h2{font:normal 42px Georgia}
-.intro p{max-width:550px;margin:auto;line-height:2;color:#777}
-.section{padding:35px 5% 80px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.category{height:440px;position:relative;overflow:hidden;background:#ddd}
-.category img{width:100%;height:100%;object-fit:cover}
-.category h3{position:absolute;bottom:20px;left:20px;color:white;font:36px Georgia}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.product{background:white;text-align:center;padding-bottom:20px}
-.product img{width:100%;height:340px;object-fit:cover}
-.product p{font-size:11px;letter-spacing:2px}
-.banner{background:#171715;color:white;text-align:center;padding:90px 20px}
-footer{background:#111;color:#aaa;text-align:center;padding:40px;font-size:10px;letter-spacing:2px}
-@media(max-width:650px){.grid,.products{grid-template-columns:1fr 1fr}.category{height:300px}.product img{height:250px}.hero{height:550px}}
+:root {
+  --black:#090909;
+  --panel:#141414;
+  --cream:#eee9df;
+  --muted:#99958e;
+  --line:#292929;
+  --chrome:#c7c7c7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--cream);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.announcement{text-align:center;padding:10px;background:#171717;color:#c9c3b9;font-size:10px;letter-spacing:3px}
+header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090909ed;z-index:10}
+.logo{font-family:Georgia,serif;font-size:32px;letter-spacing:7px}
+nav{display:flex;gap:26px}
+nav a,.bag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#d2cec6}
+nav a:hover,.bag:hover{color:white}
+.bag{background:none;border:0}
+.hero{min-height:640px;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 20px;background:radial-gradient(ellipse at center,#292929 0%,#111 42%,#090909 78%)}
+.hero small{letter-spacing:6px;color:#b7b0a5;font-size:10px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(65px,13vw,145px);font-weight:400;letter-spacing:12px;margin:22px 0}
+.hero p{font-size:11px;letter-spacing:4px;color:#c6c0b6}
+.cta{display:inline-block;margin-top:36px;padding:15px 30px;border:1px solid #aaa49b;font-size:10px;letter-spacing:3px;text-transform:uppercase;transition:.25s}
+.cta:hover{background:var(--cream);color:#111}
+.section{padding:85px 6%}
+.section-heading{text-align:center;margin-bottom:42px}
+.section-heading small{font-size:9px;letter-spacing:4px;color:var(--muted)}
+.section-heading h2{font:normal clamp(30px,5vw,48px) Georgia,serif;letter-spacing:3px;margin-top:13px}
+.intro{max-width:650px;margin:0 auto;text-align:center;color:#aaa49b;font-size:13px;line-height:2}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.category{min-height:260px;background:linear-gradient(145deg,#292929,#111 70%);border:1px solid #303030;display:flex;align-items:flex-end;padding:25px;position:relative;overflow:hidden}
+.category:before{content:"DRAVÉ";position:absolute;top:35px;left:15px;font:italic 55px Georgia,serif;color:#ffffff0b;letter-spacing:5px}
+.category h3{font:normal 27px Georgia,serif;letter-spacing:2px}
+.category span{display:block;font-size:9px;letter-spacing:3px;color:#aaa;margin-top:8px}
+.category:hover{border-color:#aaa}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:35px}
+.filters button{background:transparent;color:#aaa;border:1px solid #373737;padding:10px 17px;font-size:9px;letter-spacing:2px}
+.filters button.active,.filters button:hover{background:var(--cream);color:#111;border-color:var(--cream)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.product{background:#111;border:1px solid #252525;padding-bottom:18px}
+.product-art{height:300px;background:radial-gradient(ellipse at center,#343434,#171717 65%,#101010);display:flex;align-items:center;justify-content:center;position:relative}
+.product-art:after{content:"DRAVÉ";font:italic 35px Georgia,serif;letter-spacing:5px;color:#d8d1c5}
+.product-info{padding:18px 16px 0}
+.product-info h3{font-size:12px;letter-spacing:2px;font-weight:400}
+.product-info p{font-size:10px;color:#999;margin-top:8px;letter-spacing:1px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:17px}
+.price{font-size:12px;color:#ddd}
+.add{background:transparent;border:1px solid #666;color:#eee;padding:9px 12px;font-size:9px;letter-spacing:1px}
+.add:hover{background:#eee;color:#111}
+.banner{padding:100px 20px;text-align:center;background:linear-gradient(120deg,#191919,#292929,#111);border-top:1px solid #333;border-bottom:1px solid #333}
+.banner h2{font:normal clamp(35px,7vw,65px) Georgia,serif;letter-spacing:5px}
+.banner p{font-size:10px;letter-spacing:4px;color:#b5aea4;margin-top:20px}
+.about{max-width:750px;margin:auto;text-align:center}
+.about p{font-size:13px;line-height:2.1;color:#aaa49b;margin-top:20px}
+.contact{text-align:center}
+.contact p{font-size:12px;color:#aaa;margin-top:15px}
+footer{border-top:1px solid var(--line);padding:35px 6%;text-align:center;color:#888;font-size:9px;letter-spacing:2px;line-height:2.3}
+.drawer{display:none;position:fixed;inset:0;background:#000b;z-index:20;justify-content:flex-end}
+.drawer.open{display:flex}
+.drawer-content{background:#111;width:min(420px,100%);height:100%;padding:30px;overflow:auto;border-left:1px solid #444}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:20px}
+.drawer-top h2{font:normal 25px Georgia,serif;letter-spacing:3px}
+.close{background:none;border:0;color:white;font-size:25px}
+.cart-item{display:flex;justify-content:space-between;gap:15px;padding:20px 0;border-bottom:1px solid #333;font-size:12px}
+.cart-total{display:flex;justify-content:space-between;margin:25px 0;font-size:13px}
+.checkout{width:100%;padding:15px;background:var(--cream);border:0;letter-spacing:2px;font-size:10px}
+.empty{color:#999;font-size:12px;margin-top:30px}
+@media(max-width:700px){
+ header{height:auto;min-height:75px;padding:15px 5%;flex-wrap:wrap;gap:15px}
+ .logo{font-size:27px}
+ nav{order:3;width:100%;justify-content:space-between;gap:8px;overflow-x:auto;padding:5px 0}
+ nav a{font-size:8px;white-space:nowrap}
+ .hero{min-height:520px}
+ .categories{grid-template-columns:1fr 1fr}
+ .category{min-height:190px;padding:15px}
+ .category h3{font-size:20px}
+ .products{grid-template-columns:1fr 1fr;gap:10px}
+ .product-art{height:210px}
+ .product-art:after{font-size:24px}
+ .product-info{padding:13px 10px 0}
+ .product-info h3{font-size:10px}
+ .add{padding:8px 7px;font-size:8px}
+ .section{padding:65px 5%}
+}
+@media(max-width:380px){.products{grid-template-columns:1fr}.product-art{height:260px}}
 </style>
 </head>
 <body>
+
+<div class="announcement">DRAVÉ WORLDWIDE — A DIFFERENT STANDARD OF LUXURY</div>
+
 <header>
-<div class="logo">DRAVÉ</div>
-<div class="tagline">WORLDWIDE DESIGNER HOUSE</div>
+  <a class="logo" href="#">DRAVÉ</a>
+  <nav>
+    <a href="#collections">Collections</a>
+    <a href="#shop">Shop</a>
+    <a href="#about">Our Story</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="bag" onclick="toggleCart()">BAG (<span id="bag-count">0</span>)</button>
 </header>
-<nav>
-<a href="#collections">COLLECTIONS</a>
-<a href="#men">MEN</a>
-<a href="#women">WOMEN</a>
-<a href="#kids">KIDS</a>
-<a href="#story">OUR WORLD</a>
-</nav>
+
 <section class="hero">
-<div>
-<p>COLLECTION 001 · WORLDWIDE</p>
-<h1>Beyond<br>the ordinary.</h1>
-<p>A DIFFERENT STANDARD OF LUXURY.</p>
-<a class="btn" href="#collections">DISCOVER DRAVÉ ↗</a>
-</div>
+  <div>
+    <small>EST. WITH AMBITION</small>
+    <h1>DRAVÉ</h1>
+    <p>A DIFFERENT STANDARD OF LUXURY</p>
+    <a class="cta" href="#shop">Explore the Collection</a>
+  </div>
 </section>
-<section class="intro" id="story">
-<p>THE HOUSE OF DRAVÉ</p>
-<h2>Luxury with a different identity.</h2>
-<p>Rooted in street culture. Elevated through design. DRAVÉ represents individuality, confidence and a new expression of worldwide fashion.</p>
+
+<section class="section">
+  <div class="section-heading">
+    <small>THE DESIGNER HOUSE</small>
+    <h2>Beyond Ordinary.</h2>
+  </div>
+  <p class="intro">A statement in every detail. DRAVÉ brings luxury design together with underground street culture — creating pieces made to stand apart, not fit in.</p>
 </section>
+
 <section class="section" id="collections">
-<h2>Explore the collections</h2>
-<div class="grid">
-<a class="category" id="men" href="#shop"><img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=700"><h3>Men</h3></a>
-<a class="category" id="women" href="#shop"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"><h3>Women</h3></a>
-<a class="category" id="kids" href="#shop"><img src="https://images.unsplash.com/photo-1519238263530-99377e5c4f8b?w=700"><h3>Kids</h3></a>
-</div>
+  <div class="section-heading">
+    <small>DISCOVER DRAVÉ</small>
+    <h2>Our Collections</h2>
+  </div>
+  <div class="categories">
+    <a class="category" href="#shop" onclick="setFilter('Men')"><div><h3>Men</h3><span>THE MEN'S COLLECTION</span></div></a>
+    <a class="category" href="#shop" onclick="setFilter('Women')"><div><h3>Women</h3><span>THE WOMEN'S COLLECTION</span></div></a>
+    <a class="category" href="#shop" onclick="setFilter('Kids')"><div><h3>Kids</h3><span>THE NEXT GENERATION</span></div></a>
+    <a class="category" href="#shop" onclick="setFilter('Vintage')"><div><h3>Vintage</h3><span>TIMELESS STREETWEAR</span></div></a>
+    <a class="category" href="#shop" onclick="setFilter('Luxury')"><div><h3>Luxury</h3><span>ELEVATED ESSENTIALS</span></div></a>
+    <a class="category" href="#shop" onclick="setFilter('GIA Sets')"><div><h3>GIA Sets</h3><span>THE SIGNATURE SET</span></div></a>
+  </div>
 </section>
+
 <section class="section" id="shop">
-<h2>Women's selected pieces</h2>
-<div class="products">
-<div class="product"><img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=600"><p>DRAVÉ WOMEN</p><small>New Collection</small></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600"><p>DRAVÉ VINTAGE</p><small>Streetwear Edit</small></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"><p>DRAVÉ ESSENTIALS</p><small>Signature Collection</small></div>
-</div>
+  <div class="section-heading">
+    <small>THE DRAVÉ EDIT</small>
+    <h2>Shop the Collection</h2>
+  </div>
+  <div class="filters">
+    <button class="active" onclick="setFilter('All',this)">ALL</button>
+    <button onclick="setFilter('Men',this)">MEN</button>
+    <button onclick="setFilter('Women',this)">WOMEN</button>
+    <button onclick="setFilter('Kids',this)">KIDS</button>
+    <button onclick="setFilter('Vintage',this)">VINTAGE</button>
+    <button onclick="setFilter('Luxury',this)">LUXURY</button>
+    <button onclick="setFilter('GIA Sets',this)">GIA SETS</button>
+  </div>
+  <div class="products" id="product-grid"></div>
 </section>
+
 <section class="banner">
-<p>DRAVÉ WORLDWIDE</p>
-<h2>Not made to fit in.<br>Made to stand apart.</h2>
+  <h2>DRAVÉ WORLDWIDE</h2>
+  <p>NOT MADE TO FOLLOW. CREATED TO BE REMEMBERED.</p>
 </section>
+
+<section class="section" id="about">
+  <div class="section-heading">
+    <small>OUR IDENTITY</small>
+    <h2>The DRAVÉ Standard</h2>
+  </div>
+  <div class="about">
+    <p>DRAVÉ is more than clothing. It's a vision built around individuality, ambition, culture, and elevated design. From everyday essentials to statement pieces, every collection represents a different standard.</p>
+    <p>Designed for those who move differently. Worn by those who know their worth.</p>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="section-heading">
+    <small>CONNECT WITH THE HOUSE</small>
+    <h2>Stay Connected</h2>
+  </div>
+  <p>For business inquiries, collaborations, and brand opportunities:</p>
+  <p>Instagram: <a href="https://www.instagram.com/" target="_blank">@DRAVE</a></p>
+  <p>Worldwide Designer House</p>
+</section>
+
 <footer>
-<div class="logo">DRAVÉ</div>
-<p>WORLDWIDE DESIGNER HOUSE</p>
-<p>MEN · WOMEN · KIDS · VINTAGE · LUXURY</p>
-<p>© 2026 DRAVÉ. ALL RIGHTS RESERVED.</p>
+  <div class="logo">DRAVÉ</div>
+  <p>A DIFFERENT STANDARD OF LUXURY</p>
+  <p>© 2026 DRAVÉ WORLDWIDE. ALL RIGHTS RESERVED.</p>
+  <p>OWNED BY ALL BOUT MONEY LLC — ABM</p>
 </footer>
+
+<div class="drawer" id="cart-drawer" onclick="if(event.target===this)toggleCart()">
+  <div class="drawer-content">
+    <div class="drawer-top">
+      <h2>YOUR BAG</h2>
+      <button class="close" onclick="toggleCart()">×</button>
+    </div>
+    <div id="cart-items"></div>
+    <div class="cart-total"><span>SUBTOTAL</span><strong id="cart-total">$0.00</strong></div>
+    <button class="checkout" onclick="checkout()">CONTINUE TO CHECKOUT</button>
+    <p style="font-size:10px;color:#888;line-height:1.8;margin-top:15px">Online payment setup is not connected yet. Product prices and checkout details must be finalized before accepting orders.</p>
+  </div>
+</div>
+
+<script>
+const products = [
+  {name:"Signature DRAVÉ Tee",category:"Men",price:45},
+  {name:"DRAVÉ Essential Hoodie",category:"Men",price:85},
+  {name:"Worldwide Vintage Denim",category:"Vintage",price:110},
+  {name:"DRAVÉ Gia Set",category:"GIA Sets",price:95},
+  {name:"Women's Signature Top",category:"Women",price:55},
+  {name:"Women's Luxury Set",category:"Women",price:105},
+  {name:"DRAVÉ Mini Tee",category:"Kids",price:35},
+  {name:"DRAVÉ Mini Hoodie",category:"Kids",price:55},
+  {name:"Luxury Statement Hoodie",category:"Luxury",price:125}
+];
+let cart=[];
+let currentFilter="All";
+
+function renderProducts(){
+ const grid=document.getElementById("product-grid");
+ const filtered=currentFilter==="All"?products:products.filter(p=>p.category===currentFilter);
+ grid.innerHTML=filtered.map((p,i)=>{
+  const index=products.indexOf(p);
+  return `<article class="product">
+   <div class="product-art"></div>
+   <div class="product-info">
+    <h3>${p.name}</h3>
+    <p>${p.category.toUpperCase()} COLLECTION</p>
+    <div class="product-bottom">
+     <span class="price">$${p.price.toFixed(2)}</span>
+     <button class="add" onclick="addToCart(${index})">ADD TO BAG</button>
+    </div>
+   </div>
+  </article>`;
+ }).join("");
+}
+function setFilter(category,button){
+ currentFilter=category;
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else document.querySelectorAll(".filters button").forEach(b=>{
+  if(b.textContent.trim().toLowerCase()===category.toLowerCase())b.classList.add("active");
+ });
+ renderProducts();
+}
+function addToCart(index){
+ cart.push(products[index]);
+ updateCart();
+}
+function updateCart(){
+ document.getElementById("bag-count").textContent=cart.length;
+ const items=document.getElementById("cart-items");
+ if(!cart.length){items.innerHTML='<p class="empty">Your bag is currently empty.</p>';}
+ else{items.innerHTML=cart.map((p,i)=>`<div class="cart-item"><span>${p.name}</span><span>$${p.price.toFixed(2)} <button onclick="removeItem(${i})" style="background:none;border:0;color:#aaa;margin-left:8px">×</button></span></div>`).join("");}
+ const total=cart.reduce((sum,p)=>sum+p.price,0);
+ document.getElementById("cart-total").textContent="$"+total.toFixed(2);
+}
+function removeItem(index){cart.splice(index,1);updateCart();}
+function toggleCart(){document.getElementById("cart-drawer").classList.toggle("open");}
+function checkout(){alert("DRAVÉ checkout is being set up. Real payment processing will be added once your store payment provider is connected.");}
+renderProducts();
+updateCart();
+</script>
 </body>
 </html>
